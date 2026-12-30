@@ -129,11 +129,11 @@ button { cursor:pointer }
 .caption small { font-weight:400; color:#555 }
 .art,.art span { display:block; height:100%; overflow:hidden }
 .art { height:29vw }
-.onk .art,.rewild .art { height:24vw }
+.rewild .art { height:24vw }
 .preterm .art,.studio-notes .art { height:33vw }
 .art span { background:center / cover no-repeat url(/covers.png); background-size:202% 202%; transition:transform .65s cubic-bezier(.2,.7,.2,1) }
 .rail > :is(:hover,:focus-visible) .art span { transform:scale(1.06) }
-.onk .art span { background-image:url(/onk/main-image.jpg); background-size:cover }
+
 .soy-data .art span { background-position:left top }
 .rewild .art span { background-position:right top }
 .preterm .art span { background-position:left bottom }
@@ -176,7 +176,7 @@ dialog::backdrop { background:#0008 }
   .rail { gap:3vw }
   .rail > :is(a,button) { width:76vw }
   .rail .art { height:82vw }
-  .rail .onk .art,.rail .rewild .art { height:64vw }
+  .rail .rewild .art { height:64vw }
   .clouds { padding-block:5rem 2rem }
   .clouds nav { margin-bottom:4rem }
   .work-row { grid-template-columns:1fr auto }

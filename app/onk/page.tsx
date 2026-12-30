@@ -1,3 +1,5 @@
+import Image from "next/image";
+import SiteFooter from "@/components/shared/SiteFooter";
 import SiteHeader from "@/components/shared/SiteHeader";
 import OnkGallery from "@/components/onk/OnkGallery";
 import type { Metadata } from "next";
@@ -16,18 +18,20 @@ export default function OnkPage() {
   return (
     <>
       <SiteHeader />
-      <div className="min-h-screen bg-white text-[#1a1a1a] overflow-x-hidden">
-        <div className="max-w-7xl mx-auto px-6 pt-8 mb-8">
-          <p className="font-serif italic text-2xl md:text-3xl mb-2">
-            Fall 2024
-          </p>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold uppercase tracking-[-0.02em] leading-[0.9]">
+      <main>
+        <div className="flex items-end justify-between gap-4 px-[var(--edge)] py-[4vw]">
+          <h1 className="text-[10vw] leading-[.84] font-extrabold uppercase tracking-[-.075em]">
             The ONK<br />Collection
           </h1>
+          <p className="text-right text-sm font-medium md:text-xl">Ceramics<br />Fall 2024</p>
         </div>
-
+        <div className="relative aspect-[1.55] w-full md:aspect-[2.4]">
+          <Image src="/onk/main-image.jpg" alt="Red-spotted ONK pitchers and a lidded jar in dappled sunlight"
+            fill preload sizes="100vw" className="object-cover object-[center_64%]" />
+        </div>
         <OnkGallery />
-      </div>
+      </main>
+      <SiteFooter />
     </>
   );
 }

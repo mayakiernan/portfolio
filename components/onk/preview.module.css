@@ -1,0 +1,21 @@
+.frame {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #f5f4f1;
+  height: 29vw;
+}
+.piece img {
+  object-fit: contain;
+  opacity: 0;
+  clip-path: inset(0 50% 0 0);
+  transform: scale(1.18);
+}
+.piece img:last-child {
+  clip-path: inset(0 0 0 50%);
+  transition: opacity 0s linear 150ms;
+}
+.piece[data-current="true"] img { opacity: 1 }
+@media (max-width: 720px) {
+  .frame { height: 72vw }
+}

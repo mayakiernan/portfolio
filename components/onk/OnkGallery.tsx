@@ -32,14 +32,6 @@ const TILES: Tile[] = [
   { src: "/onk/wonky-pitcher.webp",          label: "19. Wonky Pitcher" },
 ];
 
-// Number of tiles to show BEFORE the full-bleed hero image
-const HERO_SPLIT = 5;
-
-const GRID_CLASSES =
-  "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4";
-
-// ─────────────────────────────────────────────────────────────────────────────
-
 export default function OnkGallery() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState(0);
@@ -79,45 +71,12 @@ export default function OnkGallery() {
     };
   }, [activeIndex]);
 
-  const firstHalf = TILES.slice(0, HERO_SPLIT);
-  const secondHalf = TILES.slice(HERO_SPLIT);
-
   return (
     <>
-      {/* ── GRID — first row ─────────────────────────────────────────────── */}
-      <section className="max-w-7xl mx-auto px-6">
-        <div className={GRID_CLASSES}>
-          {firstHalf.map((tile, i) => (
-            <TileCard key={tile.src} tile={tile} index={i} onOpen={open} />
-          ))}
-        </div>
-      </section>
-
-      {/* ── FULL-BLEED HERO IMAGE ────────────────────────────────────────── */}
-      <div className="w-full my-14">
-        <div className="relative w-full" style={{ aspectRatio: "2.8 / 1" }}>
-          <Image
-            src="/onk/main-image.jpg"
-            alt="ONK Collection"
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
-      </div>
-
-      {/* ── GRID — continued ─────────────────────────────────────────────── */}
-      <section className="max-w-7xl mx-auto px-6 pb-24">
-        <div className={GRID_CLASSES}>
-          {secondHalf.map((tile, i) => (
-            <TileCard
-              key={tile.src}
-              tile={tile}
-              index={HERO_SPLIT + i}
-              onOpen={open}
-            />
-          ))}
-        </div>
+      <section aria-label="Ceramic pieces" className="grid grid-cols-2 gap-x-3 gap-y-8 px-[var(--edge)] py-16 md:grid-cols-3 lg:grid-cols-4">
+        {TILES.map((tile, i) => (
+          <TileCard key={tile.src} tile={tile} index={i} onOpen={open} />
+        ))}
       </section>
 
       {/* ── LIGHTBOX ─────────────────────────────────────────────────────── */}
@@ -155,7 +114,7 @@ function TileCard({
       onClick={() => onOpen(index)}
       className="group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
     >
-      <div className="relative w-full aspect-square bg-[#edebe6] overflow-hidden">
+      <div className="relative w-full aspect-square bg-[#f5f4f1] overflow-hidden">
         <Image
           src={tile.src}
           alt={tile.label}
@@ -164,7 +123,7 @@ function TileCard({
           className="object-contain transition-transform duration-300 group-hover:scale-[1.04]"
         />
       </div>
-      <p className="font-display mt-3 text-base font-medium text-[#1a1a1a] leading-snug">
+      <p className="mt-3 text-sm md:text-base font-medium text-[#1a1a1a] leading-snug">
         {tile.label}
       </p>
     </button>
