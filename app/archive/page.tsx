@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import SiteHeader from "@/components/shared/SiteHeader";
+import SiteFooter from "@/components/shared/SiteFooter";
+import WorkIndex from "@/components/projects/WorkIndex";
+import { projects } from "@/lib/projects";
+
+export const metadata: Metadata = {
+  title: "Archive",
+  description: "Selected research, design, ceramics, and software projects by Maya Kiernan.",
+};
+
+export default function ArchivePage() {
+  return (
+    <>
+      <SiteHeader />
+      <main className="editorial-shell">
+        <section className="editorial-intro" aria-labelledby="work-title">
+          <h1 className="editorial-title" id="work-title">Archive</h1>
+          <p>Project index, 2023–2025.</p>
+        </section>
+        <section className="selected-projects" aria-label="Browse projects">
+          <WorkIndex entries={projects} />
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

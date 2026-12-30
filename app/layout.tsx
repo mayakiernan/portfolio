@@ -1,24 +1,10 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Montserrat, Permanent_Marker } from "next/font/google";
+import Pointer from "@/components/shared/Pointer";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
-
-const permanentMarker = Permanent_Marker({
-  variable: "--font-marker",
-  subsets: ["latin"],
-  weight: ["400"],
-});
+const sans = Inter({ variable: "--sans", subsets: ["latin"] });
+const serif = Instrument_Serif({ variable: "--editorial", weight: "400", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {
@@ -42,9 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${montserrat.variable} ${permanentMarker.variable} h-full antialiased`}
+      className={`${sans.variable} ${serif.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-white text-black">{children}</body>
+      <body className="min-h-full bg-white text-black">{children}<Pointer /></body>
     </html>
   );
 }

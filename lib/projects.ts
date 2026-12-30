@@ -64,7 +64,7 @@ export const projects: Project[] = [
     category: "research",
     placeholderColor: "#2b2f4a",
     size: "md",
-    href: "#",
+    href: "https://github.com/mayakiernan/Preterm",
   },
   {
     slug: "mobile-survey",
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     category: "research",
     placeholderColor: "#5c4a1f",
     size: "lg",
-    href: "#",
+    href: "https://github.com/mayakiernan/Soy_Data",
   },
   {
     slug: "studio-notes",

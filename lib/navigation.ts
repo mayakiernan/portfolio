@@ -1,4 +1,6 @@
 export const navItems = [
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
-] as const;
+  { label: "Archive", href: "/archive" },
+  { label: "Contact", href: "mailto:hello@mayakiernan.com" },
+];
