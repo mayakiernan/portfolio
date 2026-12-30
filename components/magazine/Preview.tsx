@@ -28,7 +28,6 @@ export function Spreads({ detail = false }: { detail?: boolean }) {
   const visible = useInView(frame, {amount: .35});
   const reduced = useReducedMotion();
   const [page, setPage] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const element = frame.current!;
@@ -40,20 +39,14 @@ export function Spreads({ detail = false }: { detail?: boolean }) {
   }, []);
 
   useEffect(() => {
-    if (!visible || paused || reduced) return;
+    if (!visible || reduced) return;
     const timer = setInterval(() => setPage(current => (current + 1) % 10), detail ? 4500 : 2100);
     return () => clearInterval(timer);
-  }, [visible, paused, reduced, detail]);
+  }, [visible, reduced, detail]);
 
   return <div className={fontVariables + " issue-view"}>
     <div ref={frame} className="spread-window" inert>
       <div className="issue spread-page"><Spread spreadIndex={page}/></div>
     </div>
-    {detail && <div className="spread-nav">
-      <button onClick={() => { setPaused(true); setPage((page + 9) % 10); }} aria-label="Previous spread">←</button>
-      <span>{page + 1} / 10</span>
-      {!reduced && <button onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>}
-      <button onClick={() => { setPaused(true); setPage((page + 1) % 10); }} aria-label="Next spread">→</button>
-    </div>}
   </div>;
 }

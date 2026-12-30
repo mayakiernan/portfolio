@@ -310,8 +310,6 @@ dialog::backdrop { background:#0008 }
 .case-brief { display:grid; grid-template-columns:8% 36% 50%; gap:3%; margin-top:9vw }
 .case-brief h2 { font-size:clamp(11px,1vw,18px) }
 .case-brief p { font-size:clamp(18px,1.72vw,35px); font-weight:650; letter-spacing:-.05em; line-height:1.11 }
-.spread-nav { display:flex; align-items:center; justify-content:space-between; font-size:14px }
-.spread-nav button { padding:.8rem }
 @media(max-width:720px) {
   .rail .magdalena { width:85vw }
   .mag-stage,.mag-crop { height:64vw }

@@ -3,7 +3,7 @@ import SiteFooter from "@/components/shared/SiteFooter";
 import { Cover, Spreads } from "@/components/magazine/Preview";
 
 export const metadata = { title: "Magdalena — Portfolio Design" };
-const site = "https://magdalena-mag.vercel.app/";
+const site = "/magdalena/visit";
 
 export default function Magdalena() {
   return <>
