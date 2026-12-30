@@ -184,3 +184,88 @@ dialog::backdrop { background:#0008 }
   .work-row-meta { grid-area:2/1 }
   .work-row-icon { grid-area:1/2/3 }
 }
+
+.rail .magdalena { width:39vw }
+.mag-stage {
+  display:grid;
+  place-items:center;
+  height:29vw;
+  background:#81392d;
+  container-type:inline-size;
+  perspective:1100px;
+}
+.mag-book {
+  position:relative;
+  width:39%;
+  aspect-ratio: .76;
+  transform-style:preserve-3d;
+  animation:open-issue 9s ease-in-out infinite alternate;
+}
+.mag-leaf,.mag-last,.mag-leaf > span {
+  position:absolute;
+  inset:0;
+  background:center / cover no-repeat;
+}
+.mag-leaf {
+  transform-origin:left;
+  transform-style:preserve-3d;
+  animation:turn-leaf 9s cubic-bezier(.48,.04,.38,.96) infinite alternate;
+}
+.mag-leaf:nth-child(2) { --depth:3px }
+.mag-leaf:nth-child(3) { --depth:2px; animation-name:turn-second }
+.mag-leaf:nth-child(4) { --depth:1px; animation-name:turn-third }
+.mag-last,.mag-leaf > span {
+  backface-visibility:hidden;
+  box-shadow:0 1cqw 2cqw #240e0840;
+}
+.mag-back { transform:rotateY(180deg) }
+.mag-leaf > span::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#0003,transparent 10%);
+}
+.mag-leaf > .mag-back::after { transform:scaleX(-1) }
+.mag-leaf .mag-cover {
+  background-image:url(/magdalena/cover.webp);
+  color:white;
+  text-align:center;
+  font:8.5cqw/1.25 var(--editorial);
+  letter-spacing:-.05em;
+}
+.mag-leaf .mag-title {
+  display:grid;
+  place-items:center;
+  background:#faf8f1;
+  font:5cqw var(--editorial);
+}
+.mag-leaf .mag-nell { background-image:url(/magdalena/nell-01.webp) }
+.mag-leaf .mag-stairs { background-image:url(/magdalena/stairs.webp) }
+.mag-leaf .mag-motion { background-image:url(/magdalena/motion.webp) }
+.mag-last { background-image:url(/magdalena/april-mill.webp) }
+@keyframes open-issue {
+  0%,12% { transform:translateX(0) }
+  29%,100% { transform:translateX(50%) }
+}
+@keyframes turn-leaf {
+  0%,12% { transform:rotateY(0deg) translateZ(var(--depth)) }
+  29%,100% { transform:rotateY(-180deg) translateZ(var(--depth)) }
+}
+@keyframes turn-second {
+  0%,42% { transform:rotateY(0deg) translateZ(var(--depth)) }
+  59%,100% { transform:rotateY(-180deg) translateZ(var(--depth)) }
+}
+@keyframes turn-third {
+  0%,72% { transform:rotateY(0deg) translateZ(var(--depth)) }
+  89%,100% { transform:rotateY(-180deg) translateZ(var(--depth)) }
+}
+@media(max-width:720px) {
+  .rail .magdalena { width:85vw }
+  .mag-stage { height:64vw }
+}
+@media(prefers-reduced-motion:reduce) {
+  .mag-book,.mag-leaf { animation:none }
+  .mag-book { transform:translateX(50%) }
+  .mag-leaf { transform:translateZ(var(--depth)) }
+  .mag-leaf:nth-child(2) { transform:rotateY(-180deg) translateZ(3px) }
+}

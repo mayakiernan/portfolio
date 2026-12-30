@@ -5,7 +5,7 @@ import { motion, useReducedMotion, useScroll } from "framer-motion";
 import Link from "next/link";
 import { projects, type Project } from "@/lib/projects";
 
-const order = ["onk","soy-data","rewild","preterm","mobile-survey","studio-notes"];
+const order = ["magdalena","onk","soy-data","rewild","preterm","mobile-survey","studio-notes"];
 const items = [...projects].sort((a,b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 
 export default function Gallery({ standalone = false }) {
@@ -47,7 +47,7 @@ export default function Gallery({ standalone = false }) {
         {items.map(project => {
           const content = <>
             <span className="caption">{project.title}<small>{project.year}</small></span>
-            <span className="art" aria-hidden="true"><span /></span>
+            {project.slug === "magdalena" ? <Magazine /> : <span className="art" aria-hidden="true"><span /></span>}
           </>;
           return project.href === "#" ?
             <button key={project.slug} className={project.slug} onClick={() => {
@@ -65,5 +65,27 @@ export default function Gallery({ standalone = false }) {
         <p>{selected?.subtitle}</p>
       </dialog>
     </section>
+  );
+}
+
+function Magazine() {
+  return (
+    <span className="mag-stage" aria-hidden="true">
+      <span className="mag-book">
+        <span className="mag-last" />
+        <span className="mag-leaf">
+          <span className="mag-front mag-cover">Magdalena</span>
+          <span className="mag-back mag-title">Nell</span>
+        </span>
+        <span className="mag-leaf">
+          <span className="mag-front mag-nell" />
+          <span className="mag-back mag-stairs" />
+        </span>
+        <span className="mag-leaf">
+          <span className="mag-front mag-motion" />
+          <span className="mag-back mag-title">River Body</span>
+        </span>
+      </span>
+    </span>
   );
 }

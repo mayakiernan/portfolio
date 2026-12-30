@@ -33,6 +33,18 @@ export const projectCategories: {
 
 export const projects: Project[] = [
   {
+    slug: "magdalena",
+    number: "07",
+    title: "Magdalena",
+    year: "2026",
+    subtitle: "Interactive magazine website for Deniz Magdalena",
+    category: "design",
+    coverImage: "/magdalena/cover.webp",
+    placeholderColor: "#81392d",
+    size: "wide",
+    href: "https://magdalena-mag.vercel.app/",
+  },
+  {
     slug: "rewild",
     number: "01",
     title: "Re:Wild",

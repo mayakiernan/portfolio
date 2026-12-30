@@ -16,7 +16,7 @@ export default function ArchivePage() {
       <main className="editorial-shell">
         <section className="editorial-intro" aria-labelledby="work-title">
           <h1 className="editorial-title" id="work-title">Archive</h1>
-          <p>Project index, 2023–2025.</p>
+          <p>Project index, 2023–2026.</p>
         </section>
         <section className="selected-projects" aria-label="Browse projects">
           <WorkIndex entries={projects} />
