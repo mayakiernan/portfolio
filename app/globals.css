@@ -194,78 +194,131 @@ dialog::backdrop { background:#0008 }
   container-type:inline-size;
   perspective:1100px;
 }
-.mag-book {
+.issue {
+  --paper: #f7f7f4;
+  --ink: #0b0b0b;
+  --ink-soft: #6b6b66;
+  --rule: #d8d8d2;
+  --registration: #ec008c;
+  --gutter-shade: rgba(11, 11, 11, 0.16);
+  /* Cover masthead — Harper’s Bazaar pastel lavender */
+  --masthead: #c9a8c0;
+  /* Stage behind the floating digital magazine */
+  --stage: #ffffff;
+  /* Soft drop for the cover sheet — digital magazine affordance */
+  --sheet-shadow: 0 18px 48px rgba(11, 11, 11, 0.18),
+    0 4px 12px rgba(11, 11, 11, 0.08);
+  /* Underside of the corner peel */
+  --peel-face: #cfcfc9;
+  --peel-face-deep: #b0b0aa;
+
+  --font-display: var(--font-bodoni-moda), "Times New Roman", serif;
+  --font-utility: var(--font-archivo), "Helvetica Neue", sans-serif;
+  --font-body: var(--font-newsreader), Georgia, serif;
+
+  --type-masthead: clamp(4rem, 16vw, 15rem);
+  --type-section: clamp(3rem, 9vw, 8rem);
+  --type-index: clamp(1.5rem, 3vw, 2.6rem);
+  --type-utility: 0.6875rem;
+  --type-utility-sm: 0.5625rem;
+  --type-body: 1.125rem;
+  --leading-body: 1.6;
+  --measure-body: 62ch;
+}
+
+.issue { letter-spacing:normal; color:var(--ink); .utility {
+  font-family: var(--font-utility);
+  font-size: var(--type-utility);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Shop-the-look editorial label — bold caps sans */
+.utility-label {
+  font-family: var(--font-utility);
+  font-size: var(--type-utility);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+/* Fine print under plates — small italic */
+.utility-fine {
+  font-family: var(--font-utility);
+  font-size: var(--type-utility-sm);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.95;
+  font-optical-sizing: auto;
+}
+
+.body-copy {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  max-width: var(--measure-body);
+  font-weight: 400;
+}
+
+}
+.magdalena { position:relative }
+.magdalena .caption::after { content:""; position:absolute; inset:0; z-index:2 }
+.mag-crop { overflow:hidden; height:29vw }
+.mag-crop > div { width:100%; transform:translateY(-28%) }
+.issue-cover {
   position:relative;
-  width:39%;
-  aspect-ratio: .76;
-  transform-style:preserve-3d;
-  animation:open-issue 9s ease-in-out infinite alternate;
+  container-type:inline-size;
+  aspect-ratio: .725;
+  background:center / cover url(/magdalena/cover.webp);
+  font-family:var(--font-display);
+  color:var(--masthead);
+  overflow:hidden;
 }
-.mag-leaf,.mag-last,.mag-leaf > span {
-  position:absolute;
-  inset:0;
-  background:center / cover no-repeat;
-}
-.mag-leaf {
-  transform-origin:left;
-  transform-style:preserve-3d;
-  animation:turn-leaf 9s cubic-bezier(.48,.04,.38,.96) infinite alternate;
-}
-.mag-leaf:nth-child(2) { --depth:3px }
-.mag-leaf:nth-child(3) { --depth:2px; animation-name:turn-second }
-.mag-leaf:nth-child(4) { --depth:1px; animation-name:turn-third }
-.mag-last,.mag-leaf > span {
-  backface-visibility:hidden;
-  box-shadow:0 1cqw 2cqw #240e0840;
-}
-.mag-back { transform:rotateY(180deg) }
-.mag-leaf > span::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,#0003,transparent 10%);
-}
-.mag-leaf > .mag-back::after { transform:scaleX(-1) }
-.mag-leaf .mag-cover {
-  background-image:url(/magdalena/cover.webp);
-  color:white;
-  text-align:center;
-  font:8.5cqw/1.25 var(--editorial);
-  letter-spacing:-.05em;
-}
-.mag-leaf .mag-title {
-  display:grid;
-  place-items:center;
-  background:#faf8f1;
-  font:5cqw var(--editorial);
-}
-.mag-leaf .mag-nell { background-image:url(/magdalena/nell-01.webp) }
-.mag-leaf .mag-stairs { background-image:url(/magdalena/stairs.webp) }
-.mag-leaf .mag-motion { background-image:url(/magdalena/motion.webp) }
-.mag-last { background-image:url(/magdalena/april-mill.webp) }
-@keyframes open-issue {
-  0%,12% { transform:translateX(0) }
-  29%,100% { transform:translateX(50%) }
-}
-@keyframes turn-leaf {
-  0%,12% { transform:rotateY(0deg) translateZ(var(--depth)) }
-  29%,100% { transform:rotateY(-180deg) translateZ(var(--depth)) }
-}
-@keyframes turn-second {
-  0%,42% { transform:rotateY(0deg) translateZ(var(--depth)) }
-  59%,100% { transform:rotateY(-180deg) translateZ(var(--depth)) }
-}
-@keyframes turn-third {
-  0%,72% { transform:rotateY(0deg) translateZ(var(--depth)) }
-  89%,100% { transform:rotateY(-180deg) translateZ(var(--depth)) }
-}
+.issue-cover strong { display:block; text-align:center; padding-top:4%; font:600 13.7cqw/1.24 var(--font-display) }
+.issue-cover small { display:block; text-align:right; padding-right:3%; font-size:2.1cqw }
+.issue-cover > div { position:absolute; top:54%; width:100%; color:white; font-size:5.7cqw; text-align:center; line-height:1.24; letter-spacing:.04em }
+.issue-cover span { display:block; width:fit-content; margin:auto }
+.issue-cover[data-active=true] span { animation:type-role .85s steps(12) backwards }
+.issue-cover span:nth-child(2) { animation-delay:1s }
+.issue-cover span:nth-child(3) { animation-delay:1.8s }
+.issue-cover span:nth-child(4) { animation-delay:2.6s }
+@keyframes type-role { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0) } }
+.issue-cover::after { content:""; position:absolute; right:0; bottom:0; border:1.8cqw solid transparent; border-top-color:#ddd; border-left-color:#ddd }
+.mag-stage > .issue-view { width:83% }
+.spread-window { position:relative; aspect-ratio:1066/735; overflow:hidden; background:#f7f7f4; box-shadow:0 6px 20px #0002 }
+.spread-page { width:1066px; height:735px; position:absolute; top:0; left:0; transform-origin:0 0; transform:scale(var(--scale,0)); background:var(--paper) }
+.case-mag { margin:4vw 6vw 9vw }
+.case-opening { display:grid; grid-template-columns:37% 1fr; gap:3vw }
+.case-opening > div { display:flex; flex-direction:column; justify-content:space-between }
+.case-opening h1 { font-size:8.1vw; text-transform:uppercase; line-height:.81; font-weight:890; letter-spacing:-.087em }
+.case-opening dl { display:grid; grid-template-columns:.65fr 1fr 1.3fr 1fr; gap:1vw; margin:3vw 0 5vw 7vw; font-size:clamp(11px,.96vw,18px); letter-spacing:-.025em }
+.case-opening dt,.case-brief h2 { color:#707070; margin-bottom:1em }
+.case-opening dd a:hover { text-decoration:underline }
+.case-brief { display:grid; grid-template-columns:8% 36% 50%; gap:3%; margin-top:9vw }
+.case-brief h2 { font-size:clamp(11px,1vw,18px) }
+.case-brief p { font-size:clamp(18px,1.72vw,35px); font-weight:650; letter-spacing:-.05em; line-height:1.11 }
+.spread-nav { display:flex; align-items:center; justify-content:space-between; font-size:14px }
+.spread-nav button { padding:.8rem }
 @media(max-width:720px) {
   .rail .magdalena { width:85vw }
-  .mag-stage { height:64vw }
-}
-@media(prefers-reduced-motion:reduce) {
-  .mag-book,.mag-leaf { animation:none }
-  .mag-book { transform:translateX(50%) }
-  .mag-leaf { transform:translateZ(var(--depth)) }
-  .mag-leaf:nth-child(2) { transform:rotateY(-180deg) translateZ(3px) }
+  .mag-stage,.mag-crop { height:64vw }
+  .case-opening { grid-template-columns:42% 1fr }
+  .case-opening h1 { font-size:7.3vw }
+  .case-opening dl { margin:1rem 0 0; grid-template-columns:1fr 1fr; gap:10px }
+  .case-opening dt { margin-bottom:2px }
+  .case-brief { display:block; margin-block:3rem }
+  .case-brief p { margin-bottom:2rem }
 }

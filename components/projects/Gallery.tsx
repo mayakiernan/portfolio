@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react";
 import { motion, useReducedMotion, useScroll } from "framer-motion";
+import { Cover, Spreads } from "../magazine/Preview";
 import Link from "next/link";
 import { projects, type Project } from "@/lib/projects";
 
@@ -45,9 +46,17 @@ export default function Gallery({ standalone = false }) {
       </div>
       <div className="rail" ref={rail} tabIndex={0} role="region" aria-label="Scroll through projects">
         {items.map(project => {
+          if (project.slug === "magdalena") {
+            return (
+              <div key={project.slug} className="magdalena">
+                <Link href={project.href} className="caption">{project.title}<small>{project.year}</small></Link>
+                {standalone ? <div className="mag-stage"><Spreads /></div> : <div className="mag-crop"><Cover /></div>}
+              </div>
+            );
+          }
           const content = <>
             <span className="caption">{project.title}<small>{project.year}</small></span>
-            {project.slug === "magdalena" ? <Magazine /> : <span className="art" aria-hidden="true"><span /></span>}
+            <span className="art" aria-hidden="true"><span /></span>
           </>;
           return project.href === "#" ?
             <button key={project.slug} className={project.slug} onClick={() => {
@@ -65,27 +74,5 @@ export default function Gallery({ standalone = false }) {
         <p>{selected?.subtitle}</p>
       </dialog>
     </section>
-  );
-}
-
-function Magazine() {
-  return (
-    <span className="mag-stage" aria-hidden="true">
-      <span className="mag-book">
-        <span className="mag-last" />
-        <span className="mag-leaf">
-          <span className="mag-front mag-cover">Magdalena</span>
-          <span className="mag-back mag-title">Nell</span>
-        </span>
-        <span className="mag-leaf">
-          <span className="mag-front mag-nell" />
-          <span className="mag-back mag-stairs" />
-        </span>
-        <span className="mag-leaf">
-          <span className="mag-front mag-motion" />
-          <span className="mag-back mag-title">River Body</span>
-        </span>
-      </span>
-    </span>
   );
 }
