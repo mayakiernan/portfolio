@@ -1,7 +1,7 @@
 .about {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: calc(100svh - 5rem);
+  min-height: 100svh;
 }
 
 .panel {
@@ -12,10 +12,10 @@
 }
 
 .portrait {
-  width: min(82%, 74svh);
+  width: min(86%, 72svh);
   position: relative;
-  aspect-ratio: 1;
-  border-radius: 50%;
+  aspect-ratio: 312 / 365;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 312 365'%3E%3Cpath d='M177 0C263 0 312 85 312 174C312 269 231 365 139 365C46 365 0 320 0 230C0 112 71 0 177 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   isolation: isolate;
   overflow: hidden;
   background: #333;
@@ -64,6 +64,6 @@
   }
 
   .panel { padding-block: 8vw }
-  .portrait { width: min(76vw, 410px) }
+  .portrait { width: min(85vw, 460px) }
   .bio { padding: 10vw 7vw 14vw }
 }
