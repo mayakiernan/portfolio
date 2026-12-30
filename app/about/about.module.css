@@ -1,14 +1,18 @@
 .about {
   display: grid;
-  grid-template-columns: 46fr 54fr;
-  align-items: center;
-  gap: 6vw;
-  padding: 4vw 5vw 8vw;
-  max-width: 1900px;
-  margin: auto;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100svh - 5rem);
+}
+
+.panel {
+  display: grid;
+  place-items: center;
+  background: #fbd75d;
+  padding-block: 4vw;
 }
 
 .portrait {
+  width: min(82%, 74svh);
   position: relative;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -33,15 +37,17 @@
 }
 
 .bio {
-  font-size: clamp(23px, 2.62vw, 50px);
+  align-self: center;
+  padding: 5vw 6vw;
+  font-size: clamp(18px, 1.68vw, 30px);
   font-weight: 500;
-  line-height: 1.16;
-  letter-spacing: -.047em;
+  line-height: 1.32;
+  letter-spacing: -.03em;
   text-wrap: pretty;
 }
 
 .bio h1 {
-  font-size: 1.9em;
+  font-size: clamp(44px, 5vw, 92px);
   font-weight: 650;
   letter-spacing: -.075em;
   line-height: 1;
@@ -54,12 +60,10 @@
 @media (max-width: 760px) {
   .about {
     grid-template-columns: 1fr;
-    padding: 5vw 5vw 15vw;
-    gap: 9vw;
+    min-height: auto;
   }
 
-  .portrait {
-    width: min(76vw, 410px);
-    margin-inline: auto;
-  }
+  .panel { padding-block: 8vw }
+  .portrait { width: min(76vw, 410px) }
+  .bio { padding: 10vw 7vw 14vw }
 }

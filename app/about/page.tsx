@@ -13,14 +13,16 @@ export default function AboutPage() {
     <>
       <SiteHeader />
       <main className={styles.about}>
-        <div className={styles.portrait}>
-          <Image
-            src="/maya-kiernan.png"
-            alt="Black-and-white portrait of Maya Kiernan"
-            fill
-            preload
-            sizes="(max-width: 760px) 95vw, 52vw"
-          />
+        <div className={styles.panel}>
+          <div className={styles.portrait}>
+            <Image
+              src="/maya-kiernan.png"
+              alt="Black-and-white portrait of Maya Kiernan"
+              fill
+              preload
+              sizes="(max-width: 760px) 95vw, 52vw"
+            />
+          </div>
         </div>
         <section className={styles.bio}>
           <h1>About</h1>
