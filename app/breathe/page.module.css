@@ -16,7 +16,7 @@
   top:43%;
   left:5.3vw;
   transform:translateY(-50%);
-  font-size:15.5vw;
+  font-size:8.1vw;
   text-transform:uppercase;
   line-height:.85;
   font-weight:890;
@@ -38,7 +38,13 @@
 }
 @media(max-width:760px) {
   .story header > span { height:84vw }
-  .story h1 { font-size:15vw }
+
   .story .collage { width:100% }
   .market { grid-template-columns:repeat(2,1fr); font-size:14px }
 }
+
+@media(max-width:720px) { .story h1 { font-size:7.3vw } }
+.diagram { margin:9vw 0 }
+.diagram figcaption { display:flex; justify-content:space-between; margin-bottom:1em }
+.diagram a { display:block }
+.diagram a:hover span { text-decoration:underline }

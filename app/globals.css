@@ -353,16 +353,5 @@ dialog::backdrop { background:#0008 }
   mix-blend-mode:screen;
   mask-image:linear-gradient(to right,transparent 38%,black 53%);
 }
-.rail .breath-cover { container-type:inline-size }
-.rail .breath-cover::after {
-  content:"Breathe";
-  position:absolute;
-  top:21%;
-  left:5%;
-  color:black;
-  font-size:14.5cqw;
-  line-height:1;
-  font-weight:550;
-  letter-spacing:-.065em;
-}
+.rail .breathe video { width:100%; aspect-ratio:1152/744; object-fit:cover }
 @media(max-width:760px) { .rail .breathe { width:85vw } }

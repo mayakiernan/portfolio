@@ -96,6 +96,14 @@ export default function Breathe() {
             <Film key={name} name={name} label={`Inflating a silicone ${name}`} />)}
         </div>
       </section>
+      <figure className={styles.diagram}>
+        <figcaption>
+          <h2>Technical diagram</h2>
+          <a href="/breathe/diagram.webp" target="_blank" rel="noopener"><span>View full size ↗</span></a>
+        </figcaption>
+        <Image unoptimized src="/breathe/diagram.webp" width={2304} height={1488}
+          alt="As the abdomen moves, the pendant’s magnetometer senses changes in the magnetic field of a magnet on the chest. The interface plots the signal and controls the pump and light." />
+      </figure>
       <Image unoptimized src="/breathe/pendant.webp" width={1728} height={1117} alt="Designed to be personal. The Breathe pendant on its orange cord." />
     </main>
     <SiteFooter />

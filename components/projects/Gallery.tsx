@@ -3,7 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { Cover, Spreads } from "../magazine/Preview";
-import BreatheCover from "./BreatheCover";
+import Film from "./Film";
 import OnkPreview from "@/components/onk/OnkPreview";
 import Link from "next/link";
 import { projects, type Project } from "@/lib/projects";
@@ -58,7 +58,7 @@ export default function Gallery({ standalone = false }) {
           }
           const content = <>
             <span className="caption">{project.title}<small>{project.year}</small></span>
-            {project.slug === "breathe" ? <BreatheCover /> : project.slug === "onk" ? <OnkPreview /> : <span className="art" aria-hidden="true"><span /></span>}
+            {project.slug === "breathe" ? <Film name="montage" label="Breathe project film" /> : project.slug === "onk" ? <OnkPreview /> : <span className="art" aria-hidden="true"><span /></span>}
           </>;
           return project.href === "#" ?
             <button key={project.slug} className={project.slug} onClick={() => {
