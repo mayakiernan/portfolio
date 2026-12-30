@@ -1,0 +1,65 @@
+.about {
+  display: grid;
+  grid-template-columns: 46fr 54fr;
+  align-items: center;
+  gap: 6vw;
+  padding: 4vw 5vw 8vw;
+  max-width: 1900px;
+  margin: auto;
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  isolation: isolate;
+  overflow: hidden;
+  background: #333;
+}
+
+.portrait img {
+  object-fit: cover;
+  transform: scale(1.28);
+  transform-origin: 52% 97%;
+  filter: grayscale(1) contrast(1.35) brightness(.79);
+}
+
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 53% 43%, transparent 22%, #0006 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23noise)' opacity='.55' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+}
+
+.bio {
+  font-size: clamp(23px, 2.62vw, 50px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -.047em;
+  text-wrap: pretty;
+}
+
+.bio h1 {
+  font-size: 1.9em;
+  font-weight: 650;
+  letter-spacing: -.075em;
+  line-height: 1;
+  margin-bottom: .55em;
+}
+
+.bio p + p { margin-top: .85em }
+.bio a:hover, .bio a:focus-visible { text-decoration: underline; text-underline-offset: .12em }
+
+@media (max-width: 760px) {
+  .about {
+    grid-template-columns: 1fr;
+    padding: 5vw 5vw 15vw;
+    gap: 9vw;
+  }
+
+  .portrait {
+    width: min(76vw, 410px);
+    margin-inline: auto;
+  }
+}

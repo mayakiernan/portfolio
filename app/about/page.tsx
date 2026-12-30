@@ -1,32 +1,39 @@
-import type { Metadata } from "next";
+import Image from "next/image";
 import SiteHeader from "@/components/shared/SiteHeader";
 import SiteFooter from "@/components/shared/SiteFooter";
+import styles from "./about.module.css";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "About",
-  description: "About Maya Kiernan, mixed methods researcher and design engineer.",
+  description: "Maya Kiernan is an MS Design Engineering candidate at Harvard University.",
 };
 
 export default function AboutPage() {
   return (
     <>
       <SiteHeader />
-      <main className="editorial-shell">
-        <section className="editorial-intro" aria-labelledby="about-title">
-          <h1 className="editorial-title" id="about-title">About</h1>
-          <p>Maya Kiernan · Research &amp; design</p>
-        </section>
-        <div className="editorial-bio">
-          <p>
-            I&apos;m studying <a href="https://mde.harvard.edu">Design Engineering</a> at Harvard.
-            I&apos;m interested in the things that make us happy, good food, beautiful places,
-            and other people.
-          </p>
-          <p>
-            My work spans in-home ethnography and large global surveys. I&apos;ve helped Google,
-            Pinterest, Uber, Meta, and Mayo Clinic understand people and what matters to them.
-          </p>
+      <main className={styles.about}>
+        <div className={styles.portrait}>
+          <Image
+            src="/maya-kiernan.png"
+            alt="Black-and-white portrait of Maya Kiernan"
+            fill
+            preload
+            sizes="(max-width: 760px) 95vw, 52vw"
+          />
         </div>
+        <section className={styles.bio}>
+          <h1>About</h1>
+          <p>
+            I’m currently an MS <a href="https://mde.harvard.edu/">Design Engineering</a> candidate at Harvard University.
+          </p>
+          <p>
+            I’m interested in helping ambitious brands shape meaningful products, identities and processes.
+          </p>
+          <p>
+            I’ve previously worked with Google, Meta, Pinterest, Uber, HSBC and AARP.
+          </p>
+        </section>
       </main>
       <SiteFooter />
     </>
