@@ -33,6 +33,18 @@ export const projectCategories: {
 
 export const projects: Project[] = [
   {
+    slug: "breathe",
+    number: "08",
+    title: "Breathe",
+    year: "2025",
+    subtitle: "A wearable interface for breath training",
+    category: "design",
+    coverImage: "/breathe/cover.webp",
+    placeholderColor: "#ededed",
+    size: "wide",
+    href: "/breathe",
+  },
+  {
     slug: "magdalena",
     number: "07",
     title: "Magdalena",

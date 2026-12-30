@@ -3,11 +3,12 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { Cover, Spreads } from "../magazine/Preview";
+import BreatheCover from "./BreatheCover";
 import OnkPreview from "@/components/onk/OnkPreview";
 import Link from "next/link";
 import { projects, type Project } from "@/lib/projects";
 
-const order = ["magdalena","onk","soy-data","rewild","preterm","mobile-survey","studio-notes"];
+const order = ["breathe","magdalena","onk","soy-data","rewild","preterm","mobile-survey","studio-notes"];
 const items = [...projects].sort((a,b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 
 export default function Gallery({ standalone = false }) {
@@ -57,7 +58,7 @@ export default function Gallery({ standalone = false }) {
           }
           const content = <>
             <span className="caption">{project.title}<small>{project.year}</small></span>
-            {project.slug === "onk" ? <OnkPreview /> : <span className="art" aria-hidden="true"><span /></span>}
+            {project.slug === "breathe" ? <BreatheCover /> : project.slug === "onk" ? <OnkPreview /> : <span className="art" aria-hidden="true"><span /></span>}
           </>;
           return project.href === "#" ?
             <button key={project.slug} className={project.slug} onClick={() => {

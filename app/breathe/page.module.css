@@ -1,0 +1,19 @@
+.story { margin: 4vw 6vw 9vw }
+.story header { display:flex; align-items:end; justify-content:space-between; margin-bottom:3vw }
+.story h1 { font-size:11vw; font-weight:890; text-transform:uppercase; line-height:.85; letter-spacing:-.085em; margin-left:-.05em }
+.story header p, .story h2, .story figcaption { font-size:clamp(13px,1.1vw,20px); line-height:1.25; letter-spacing:-.025em; color:#666 }
+.story header p { text-align:right }
+.story section { display:grid; grid-template-columns: 37% 55%; justify-content:space-between; margin:9vw 0 }
+.story section p { font-weight:550; font-size:clamp(20px,2vw,44px); line-height:1.13; letter-spacing:-.045em; margin-top:1em }
+.story img { width:100%; height:auto }
+.portraits { display:grid; grid-template-columns:1fr 1fr; gap:1vw }
+.story figcaption { margin-top:.6em }
+@media(max-width:760px) {
+  .story { margin:10vw var(--edge) 16vw }
+  .story header { margin-bottom:6vw }
+  .story h1 { font-size:14vw }
+  .story section { grid-template-columns:1fr; gap:6vw; margin:16vw 0 }
+}
+.story video + img { margin-top:1vw }
+.experiments { display:grid; grid-template-columns:repeat(3,1fr) }
+.experiments video { width:100%; aspect-ratio:1; object-fit:cover }

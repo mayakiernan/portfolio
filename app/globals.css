@@ -319,3 +319,39 @@ dialog::backdrop { background:#0008 }
   .case-brief { display:block; margin-block:3rem }
   .case-brief p { margin-bottom:2rem }
 }
+
+.rail .breathe { width: 40vw }
+.breath-cover {
+  display:block;
+  aspect-ratio:1728/1117;
+  overflow:hidden;
+  background: #eee url('/breathe/cover.webp') left center / cover no-repeat;
+}
+/* Keep the original type fixed while the pale edge follows the film. */
+.breath-cover { position:relative; isolation:isolate }
+.breath-cover::before {
+  content:"";
+  position:absolute;
+  inset:0 0 0 47%;
+  background:inherit;
+  background-position:right center;
+  transform-origin:right center;
+  mask-image:linear-gradient(to right,transparent,black 9%);
+  animation:breath-edge 11.63s ease-in-out infinite;
+}
+@keyframes breath-edge {
+  0%,100% { transform:scale(1) }
+  48%,58% { transform:scale(1.15,1.18) }
+}
+.breath-cover video {
+  position:absolute;
+  height:100%;
+  width:115%;
+  max-width:none;
+  left:11%;
+  object-fit:cover;
+  filter:grayscale(1) sepia(.38) brightness(.84);
+  mix-blend-mode:screen;
+  mask-image:linear-gradient(to right,transparent 38%,black 53%);
+}
+@media(max-width:760px) { .rail .breathe { width:85vw } }
