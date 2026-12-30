@@ -107,11 +107,10 @@ body { --edge: 2.2vw; letter-spacing: -.035em }
   align-items:center;
 }
 .mast { padding: 1.6rem var(--edge); align-items:flex-start }
-.mast > a { font-weight:850; font-size:clamp(15px,1.35vw,25px); line-height:.91; letter-spacing:-.055em }
+.mast > a { font-weight:400; font-size:clamp(19px,1.94vw,40px); line-height:.91; letter-spacing:-.055em }
 .mast nav { gap:1.5vw; font-size:clamp(16px,1.94vw,40px); font-weight:600; line-height:1; letter-spacing:-.055em }
-.mast sup { display:inline-grid; place-items:center; font-size:.48em; width:1.55em; height:1.55em; border-radius:50%; background:black; color:white; margin-left:.25em; top:-.85em }
 nav a:hover, nav a[aria-current] { text-decoration:underline; text-underline-offset:.17em }
-.nameplate { font-size:22.5vw; font-weight:835; line-height:.83; letter-spacing:-.077em; text-transform:uppercase; margin:2vw 0 3vw 1vw }
+.nameplate { font-size:min(20.5vw, 32svh); font-weight:835; line-height:.83; letter-spacing:-.077em; text-transform:uppercase; margin:1.6vw 0 2.4vw 1.4vw }
 .intro { padding:0 var(--edge) 6vw; align-items:flex-end }
 .intro p { max-width:34ch; font-size:clamp(20px,2vw,44px); line-height:1.16; letter-spacing:-.045em; font-weight:500 }
 .intro a { font-size:5vw; line-height:1; transition:transform .3s }
@@ -149,7 +148,15 @@ dialog { margin:auto; padding:3rem; width:min(90%,560px) }
 dialog button { position:absolute; right:1rem; top:0; font-size:2rem }
 dialog h2 { font: 3.5rem/1 var(--editorial); margin:1rem 0 }
 dialog::backdrop { background:#0008 }
-.clouds { padding:8vw var(--edge) 2rem; background:linear-gradient(#1115,#1117),center / cover url(/clouds.png); color:white; text-align:center }
+.clouds { padding:8vw var(--edge) 2rem; position:relative; isolation:isolate; overflow:hidden; background:#101010; color:white; text-align:center }
+.clouds::before {
+  content:"";
+  position:absolute;
+  inset:-22%;
+  z-index:-1;
+  background:center / cover url(/clouds.png);
+  filter:grayscale(1) blur(clamp(36px, 5vw, 110px)) contrast(1.4) brightness(.78);
+}
 .clouds nav { margin:0 auto 7vw; max-width:1050px; font-size:clamp(14px,2vw,38px); text-transform:uppercase; letter-spacing:-.045em }
 .clouds > a { font-size:14px }
 .point,.halo { display:none; position:fixed; pointer-events:none; z-index:10000; border-radius:50% }
@@ -163,7 +170,7 @@ dialog::backdrop { background:#0008 }
 @media(max-width:720px) {
   body { --edge:4vw }
   .mast nav { gap:2.6vw; font-size:4vw }
-  .mast > a { font-size:3.3vw }
+  .mast > a { font-size:4.5vw }
   .nameplate { margin-block:10vw 7vw }
   .intro { padding-bottom:12vw; gap:1rem }
   .intro a { font-size:9vw }
