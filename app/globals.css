@@ -107,7 +107,7 @@ body { --edge: 2.2vw; letter-spacing: -.035em }
   align-items:center;
 }
 .mast { padding: 1.6rem var(--edge); align-items:flex-start }
-.mast > a { font-weight:400; font-size:clamp(19px,1.94vw,40px); line-height:.91; letter-spacing:-.055em }
+.mast > a { font-weight:400; font-size:clamp(24px,2.15vw,42px); line-height:1; letter-spacing:.08em }
 .mast nav { gap:1.5vw; font-size:clamp(16px,1.94vw,40px); font-weight:600; line-height:1; letter-spacing:-.055em }
 nav a:hover, nav a[aria-current] { text-decoration:underline; text-underline-offset:.17em }
 .nameplate { font-size:min(20.5vw, 32svh); font-weight:835; line-height:.83; letter-spacing:-.077em; text-transform:uppercase; margin:1.6vw 0 2.4vw 1.4vw }
@@ -170,7 +170,6 @@ dialog::backdrop { background:#0008 }
 @media(max-width:720px) {
   body { --edge:4vw }
   .mast nav { gap:2.6vw; font-size:4vw }
-  .mast > a { font-size:4.5vw }
   .nameplate { margin-block:10vw 7vw }
   .intro { padding-bottom:12vw; gap:1rem }
   .intro a { font-size:9vw }
