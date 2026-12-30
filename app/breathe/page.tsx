@@ -7,38 +7,57 @@ import styles from "./page.module.css";
 
 export const metadata = { title: "Breathe — Maya Kiernan" };
 
-function Slide({ name, alt }: { name: string; alt: string }) {
-  return <Image unoptimized src={`/breathe/${name}.webp`} width={1728} height={1117} alt={alt} />;
-}
+const products = [
+  ["Smart meditation", "$199.99", "Visual, physical"],
+  ["Classes", "$30–150", "Physical"],
+  ["Moonbird", "$229", "Physical, partly personal"],
+  ["CPAP", "$1,005", "Personal, physical"],
+  ["Lamp guide", "$25.95", "Visual"],
+  ["Mouth tape", "$12.99", "Physical"],
+  ["Nose strips", "$14.99", "Physical"],
+  ["Spirometer", "$86.99", "Personal, physical"],
+  ["Breathwork apps", "$49.99–159.99", "Visual"],
+  ["Mask", "$49", "Physical"],
+  ["Trainer", "$15", "Physical"],
+  ["Lung trainer", "$320", "Personal"],
+];
 
 export default function Breathe() {
   return <>
     <SiteHeader />
     <main className={styles.story}>
       <header>
+        <BreatheCover />
         <h1>Breathe</h1>
-        <p>Product design<br />2025</p>
       </header>
-      <BreatheCover />
       <section>
         <div>
-          <h2>The team</h2>
-          <p>Maya, Edward and Ahmed</p>
+          <h2>Product design · 2025</h2>
           <p>We set out to make breath visible. Could a pendant help you feel the rhythm of your breathing and learn to change it?</p>
         </div>
-        <Slide name="team" alt="Maya, Edward and Ahmed inflating orange balloons" />
+        <div className={styles.team}>
+          {["Maya", "Edward", "Ahmed"].map(name =>
+            <figure key={name}>
+              <Film name={name.toLowerCase()} label={`${name} inflating an orange balloon`} />
+              <figcaption>{name}</figcaption>
+            </figure>)}
+        </div>
       </section>
-      <section>
+      <section className={styles.reverse}>
         <div>
           <h2>Automatic and under our control</h2>
           <p>Touch the side of your nose. Feel the air move as you breathe in and out. A moment ago, you were doing it without thinking. Now you can choose how slowly to let the air out.</p>
         </div>
-        <div>
-          <Film name="nose" label="Touching the side of the nose to feel the breath" />
-          <Slide name="noses" alt="A collage of noses alongside the 20,000 breaths we take each day" />
-        </div>
+        <Film name="nose" label="Touching the side of the nose to feel the breath" />
       </section>
       <section>
+        <div>
+          <h2>Everyday breathing</h2>
+          <p>We take around 20,000 breaths a day. When we ask someone to “take a breath,” what changes is the attention they give to it.</p>
+        </div>
+        <Image className={styles.collage} unoptimized src="/breathe/collage.webp" width={844} height={1050} alt="Seven close-up photographs of noses" />
+      </section>
+      <section className={styles.reverse}>
         <div>
           <h2>Expert interviews</h2>
           <p>Clinical therapist Jessica Slicer described how easily clients can get caught up in biometric numbers and lose track of what they feel in their bodies.</p>
@@ -57,9 +76,17 @@ export default function Breathe() {
           <h2>Market landscape</h2>
           <p>We looked for three things in a breathing tool. Could we see the breath, feel it and adapt the training to the person? None of the products we studied brought all three together.</p>
         </div>
-        <Slide name="market" alt="No product connects all three. A comparison of visual, physical and personal features across twelve breathing tools." />
+        <ul className={styles.market}>
+          {products.map(([name, price, features], i) =>
+            <li key={name}>
+              <Image unoptimized src={`/breathe/item-${i}.webp`} width={160} height={100} alt="" />
+              <strong>{name}</strong>
+              <span>{features}</span>
+              <span>{price}</span>
+            </li>)}
+        </ul>
       </section>
-      <section>
+      <section className={styles.reverse}>
         <div>
           <h2>Motion experiments</h2>
           <p>What kind of movement makes you want to inhale and exhale? We tested how silicone changed shape as it filled with air. A sudden rush could feel like a gasp.</p>
@@ -69,7 +96,7 @@ export default function Breathe() {
             <Film key={name} name={name} label={`Inflating a silicone ${name}`} />)}
         </div>
       </section>
-      <Slide name="pendant" alt="Designed to be personal. The Breathe pendant on its orange cord." />
+      <Image unoptimized src="/breathe/pendant.webp" width={1728} height={1117} alt="Designed to be personal. The Breathe pendant on its orange cord." />
     </main>
     <SiteFooter />
   </>;

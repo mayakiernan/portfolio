@@ -323,18 +323,17 @@ dialog::backdrop { background:#0008 }
 .rail .breathe { width: 40vw }
 .breath-cover {
   display:block;
+  position:relative;
+  isolation:isolate;
   aspect-ratio:1728/1117;
   overflow:hidden;
-  background: #eee url('/breathe/cover.webp') left center / cover no-repeat;
+  background:radial-gradient(ellipse at 57% 35%,#f0e3df,transparent 43%),#ededed;
 }
-/* Keep the original type fixed while the pale edge follows the film. */
-.breath-cover { position:relative; isolation:isolate }
 .breath-cover::before {
   content:"";
   position:absolute;
-  inset:0 0 0 47%;
-  background:inherit;
-  background-position:right center;
+  inset:0 0 0 50%;
+  background:url('/breathe/bubble.webp') left center / 100% 100% no-repeat;
   transform-origin:right center;
   mask-image:linear-gradient(to right,transparent,black 9%);
   animation:breath-edge 11.63s ease-in-out infinite;
@@ -353,5 +352,17 @@ dialog::backdrop { background:#0008 }
   filter:grayscale(1) sepia(.38) brightness(.84);
   mix-blend-mode:screen;
   mask-image:linear-gradient(to right,transparent 38%,black 53%);
+}
+.rail .breath-cover { container-type:inline-size }
+.rail .breath-cover::after {
+  content:"Breathe";
+  position:absolute;
+  top:21%;
+  left:5%;
+  color:black;
+  font-size:14.5cqw;
+  line-height:1;
+  font-weight:550;
+  letter-spacing:-.065em;
 }
 @media(max-width:760px) { .rail .breathe { width:85vw } }
