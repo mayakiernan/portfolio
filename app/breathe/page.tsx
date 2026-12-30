@@ -33,7 +33,11 @@ export default function Breathe() {
       <section>
         <div>
           <h2>Product design · 2025</h2>
-          <p>We set out to make breath visible. Could a pendant help you feel the rhythm of your breathing and learn to change it?</p>
+          <p>We set out to make breath visible. 1 out of every 10 adults suffers from disordered breathing.</p>
+          <small className={styles.source}>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/16701702/">Thomas et al. (2005) ↗</a>{" "}
+            estimated that dysfunctional breathing may affect up to 1 in 10 people.
+          </small>
         </div>
         <div className={styles.team}>
           {["Maya", "Edward", "Ahmed"].map(name =>
