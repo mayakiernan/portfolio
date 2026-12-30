@@ -4,38 +4,28 @@ import SiteFooter from "@/components/shared/SiteFooter";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Maya Kiernan — researcher and innovator.",
+  description: "About Maya Kiernan, mixed methods researcher and design engineer.",
 };
 
 export default function AboutPage() {
   return (
     <>
       <SiteHeader />
-      <main className="px-6 py-16 md:px-10 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
-          <div className="relative aspect-[4/5] bg-stone-200" />
-
-          <div>
-            <h1 className="font-marker text-5xl leading-none tracking-[0.06em] text-black md:text-7xl">
-              Maya Kiernan
-            </h1>
-            <p className="font-serif mt-6 text-xl italic text-black md:text-2xl">
-              Researcher &amp; Innovator
-            </p>
-
-            <div className="mt-10 space-y-5 font-serif text-base leading-relaxed text-black/80 md:text-lg">
-              <p>
-                This page is a placeholder for a fuller biography, process notes,
-                and the ideas behind my work across research, design, ceramics, and
-                software.
-              </p>
-              <p>
-                The magazine-style layout on the homepage will eventually expand
-                into a longer editorial story here — background, influences, and
-                what I&apos;m building next.
-              </p>
-            </div>
-          </div>
+      <main className="editorial-shell">
+        <section className="editorial-intro" aria-labelledby="about-title">
+          <h1 className="editorial-title" id="about-title">About</h1>
+          <p>Maya Kiernan · Research &amp; design</p>
+        </section>
+        <div className="editorial-bio">
+          <p>
+            I&apos;m studying <a href="https://mde.harvard.edu">Design Engineering</a> at Harvard.
+            I&apos;m interested in the things that make us happy, good food, beautiful places,
+            and other people.
+          </p>
+          <p>
+            My work spans in-home ethnography and large global surveys. I&apos;ve helped Google,
+            Pinterest, Uber, Meta, and Mayo Clinic understand people and what matters to them.
+          </p>
         </div>
       </main>
       <SiteFooter />
