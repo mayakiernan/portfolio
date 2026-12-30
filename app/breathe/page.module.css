@@ -48,5 +48,4 @@
 .diagram figcaption { display:flex; justify-content:space-between; margin-bottom:1em }
 .diagram a { display:block }
 .diagram a:hover span { text-decoration:underline }
-.source { display:block; margin-top:1.25rem; max-width:45ch; color:#666; font-size:14px; line-height:1.4 }
-.source a { text-decoration:underline; text-underline-offset:.16em }
+.story section .overview { font-size:clamp(17px,1.35vw,28px); font-weight:450; line-height:1.4; letter-spacing:-.025em }
