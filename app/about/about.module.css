@@ -25,15 +25,15 @@
   object-fit: cover;
   transform: scale(1.28);
   transform-origin: 52% 97%;
-  filter: grayscale(1) contrast(1.35) brightness(.79);
+  filter: grayscale(1) contrast(1.08) brightness(.94);
 }
 
 .portrait::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 53% 43%, transparent 22%, #0006 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23noise)' opacity='.55' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+  background: radial-gradient(ellipse at 53% 43%, transparent 22%, rgba(0, 0, 0, .14) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23noise)' opacity='.23' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
 }
 
 .bio {
