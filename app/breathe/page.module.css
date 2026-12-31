@@ -49,3 +49,32 @@
 .diagram a { display:block }
 .diagram a:hover span { text-decoration:underline }
 .story section .overview { font-size:clamp(17px,1.35vw,28px); font-weight:450; line-height:1.4; letter-spacing:-.025em }
+
+.story .hanging { aspect-ratio:1.15; object-fit:cover }
+.story .people { border-top:1px solid #ccc; padding-top:2vw; align-items:start }
+.story .principles { display:block }
+.principles h2 { max-width:32ch }
+.principles dl { margin-top:2rem }
+.principles dl div { display:flex; align-items:baseline; justify-content:space-between; border-top:1px solid #bbb; padding:1.25vw 0 }
+.principles dt { font-size:clamp(46px,7vw,150px); letter-spacing:-.075em; font-weight:650; line-height:1 }
+.principles dd { width:37%; font-size:clamp(17px,1.5vw,30px); letter-spacing:-.035em }
+.story section .headline, .story .statement p { font-size:clamp(30px,3.6vw,80px); line-height:1.04; letter-spacing:-.06em; margin-top:.45em }
+.story .statement { display:block; max-width:73vw }
+.story .applications, .parts { display:grid; grid-template-columns:1fr 1fr; gap:1vw }
+.applications video, .demo video { width:100%; aspect-ratio:1440/920 }
+.process div img { margin-top:2vw }
+.story .process > img { aspect-ratio:1.15; object-fit:cover }
+.parts img { aspect-ratio:864/1117; object-fit:contain }
+.demo { margin:9vw -6vw 0 }
+.demo video { aspect-ratio:16/9 }
+.story:has(.demo) { margin-bottom:0 }
+@media(max-width:760px) {
+  .story .applications { grid-template-columns:1fr; gap:8vw }
+  .story .statement { max-width:none }
+  .principles dl div { display:block; padding:1em 0 }
+  .principles dd { width:auto; margin-top:.5em }
+  .parts { gap:3vw }
+  .parts figcaption { font-size:12px }
+  .process div img { margin-top:6vw }
+  .demo { margin-top:16vw }
+}

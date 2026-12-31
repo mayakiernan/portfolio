@@ -36,6 +36,13 @@ export default function Breathe() {
           <p>We’re often told to “take a breath,” but rarely taught how.</p>
           <p className={styles.overview}>This project rethinks breathing as an invisible but measurable signal of physical and emotional health. Using wearable sensing and breathing-pattern detection, the system captures small movements created by inhaling and exhaling and translates them into clear, understandable feedback. Instead of relying on bulky clinical equipment, the design focuses on a discreet, human-centered product that can support stress awareness, respiratory monitoring, and healthier breathing habits in daily life.</p>
         </div>
+        <Image className={styles.hanging} unoptimized src="/breathe/hanging.webp" width={1680} height={945} alt="Gray Breathe pendant suspended on its orange cord" />
+      </section>
+      <section className={styles.people}>
+        <div>
+          <h2>The team</h2>
+          <p>We set out to make breath visible.</p>
+        </div>
         <div className={styles.team}>
           {["Maya", "Edward", "Ahmed"].map(name =>
             <figure key={name}>
@@ -46,8 +53,8 @@ export default function Breathe() {
       </section>
       <section className={styles.reverse}>
         <div>
-          <h2>Automatic and under our control</h2>
-          <p>Touch the side of your nose. Feel the air move as you breathe in and out. A moment ago, you were doing it without thinking. Now you can choose how slowly to let the air out.</p>
+          <h2>Breathing</h2>
+          <p>It’s the only vital system that is completely automatic and under our control.</p>
         </div>
         <Film name="nose" label="Touching the side of the nose to feel the breath" />
       </section>
@@ -55,6 +62,7 @@ export default function Breathe() {
         <div>
           <h2>Everyday breathing</h2>
           <p>We take around 20,000 breaths a day. When we ask someone to “take a breath,” what changes is the attention they give to it.</p>
+          <p className={styles.overview}>Most learnings on how to train people to exercise control over their breath stay inside academic or clinical environments — not daily life.</p>
         </div>
         <Image className={styles.collage} unoptimized src="/breathe/collage.webp" width={844} height={1050} alt="Seven close-up photographs of noses" />
       </section>
@@ -72,10 +80,18 @@ export default function Breathe() {
             </figure>)}
         </div>
       </section>
+      <section className={styles.principles}>
+        <h2>Academic research points to three things that can help teach breathing.</h2>
+        <dl>
+          <div><dt>Visual</dt><dd>See the rhythm of each breath.</dd></div>
+          <div><dt>Physical</dt><dd>Feel a form expand and contract.</dd></div>
+          <div><dt>Personal</dt><dd>Start with your own breathing pattern.</dd></div>
+        </dl>
+      </section>
       <section>
         <div>
           <h2>Market landscape</h2>
-          <p>We looked for three things in a breathing tool. Could we see the breath, feel it and adapt the training to the person? None of the products we studied brought all three together.</p>
+          <p className={styles.headline}>No product connects all three dots.</p>
         </div>
         <ul className={styles.market}>
           {products.map(([name, price, features], i) =>
@@ -86,6 +102,28 @@ export default function Breathe() {
               <span>{price}</span>
             </li>)}
         </ul>
+      </section>
+      <section className={styles.statement}>
+        <h2>The design brief</h2>
+        <p>A system that can understand your breath and give you feedback, that can not only show you your breath but also allow you to take control of it in the moment and over time.</p>
+      </section>
+      <section className={styles.applications} aria-label="Applications">
+        <figure>
+          <Film name="emotional" label="A woman breathing with the device alongside a live breathing trace" />
+          <figcaption>01 / Emotional</figcaption>
+        </figure>
+        <figure>
+          <Film name="health" label="Wearing the pendant and monitoring respiratory health" />
+          <figcaption>02 / Health</figcaption>
+        </figure>
+      </section>
+      <section className={styles.process}>
+        <div>
+          <h2>Design process</h2>
+          <p>How could we give breath a physical form?</p>
+          <Image unoptimized src="/breathe/sketch.webp" width={1680} height={1259} alt="Ideation sketches exploring wearable forms, cords and sensors" />
+        </div>
+        <Image unoptimized src="/breathe/cylinder.webp" width={1680} height={945} alt="Light glowing through the translucent cylindrical breathing device" />
       </section>
       <section className={styles.reverse}>
         <div>
@@ -105,7 +143,19 @@ export default function Breathe() {
         <Image unoptimized src="/breathe/diagram.webp" width={2304} height={1488}
           alt="As the abdomen moves, the pendant’s magnetometer senses changes in the magnetic field of a magnet on the chest. The interface plots the signal and controls the pump and light." />
       </figure>
-      <Image unoptimized src="/breathe/pendant.webp" width={1728} height={1117} alt="Designed to be personal. The Breathe pendant on its orange cord." />
+      <div className={styles.parts}>
+        <figure>
+          <Image unoptimized src="/breathe/parts.webp" width={1680} height={2130} alt="Exploded view of the pendant housing, cord and sensor electronics" />
+          <figcaption>01 / Pendant</figcaption>
+        </figure>
+        <figure>
+          <Image unoptimized src="/breathe/assembly.webp" width={864} height={1117} alt="Exploded view of the expanding cylinder, enclosure, pump and base" />
+          <figcaption>02 / Embodiment device</figcaption>
+        </figure>
+      </div>
+      <figure className={styles.demo}>
+        <Film name="demo" label="A person wearing the pendant between two glowing breathing devices" />
+      </figure>
     </main>
     <SiteFooter />
   </>;
