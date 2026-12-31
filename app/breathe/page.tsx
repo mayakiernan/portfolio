@@ -1,3 +1,4 @@
+import { Principles, ExplodedViews } from "./Reveal";
 import Film from "@/components/projects/Film";
 import Image from "next/image";
 import SiteHeader from "@/components/shared/SiteHeader";
@@ -60,33 +61,15 @@ export default function Breathe() {
       </section>
       <section>
         <div>
-          <h2>Everyday breathing</h2>
-          <p>We take around 20,000 breaths a day. When we ask someone to “take a breath,” what changes is the attention they give to it.</p>
+          <h2>Disordered breathing in the U.S.</h2>
+          <p>In 2024, an estimated <a className={styles.source} href="https://pubmed.ncbi.nlm.nih.gov/40957495/">83.7 million U.S. adults</a> aged 20 and older had obstructive sleep apnea, a form of sleep-disordered breathing.</p>
           <p className={styles.overview}>Most learnings on how to train people to exercise control over their breath stay inside academic or clinical environments — not daily life.</p>
         </div>
         <Image className={styles.collage} unoptimized src="/breathe/collage.webp" width={844} height={1050} alt="Seven close-up photographs of noses" />
       </section>
-      <section className={styles.reverse}>
-        <div>
-          <h2>Expert interviews</h2>
-          <p>Clinical therapist Jessica Slicer described how easily clients can get caught up in biometric numbers and lose track of what they feel in their bodies.</p>
-          <p>Breathwork teacher Dan Brulé emphasized meeting people where they are. At workshops in Cambridge, we felt how hard it could be to follow audio cues alone.</p>
-        </div>
-        <div className={styles.portraits}>
-          {["Jessica Slicer", "Dan Brulé"].map((name,i) =>
-            <figure key={name}>
-              <Image unoptimized src={i ? "/breathe/dan.webp" : "/breathe/jessica.webp"} width={356} height={508} alt="" />
-              <figcaption>{name}</figcaption>
-            </figure>)}
-        </div>
-      </section>
       <section className={styles.principles}>
         <h2>Academic research points to three things that can help teach breathing.</h2>
-        <dl>
-          <div><dt>Visual</dt><dd>See the rhythm of each breath.</dd></div>
-          <div><dt>Physical</dt><dd>Feel a form expand and contract.</dd></div>
-          <div><dt>Personal</dt><dd>Start with your own breathing pattern.</dd></div>
-        </dl>
+        <Principles />
       </section>
       <section>
         <div>
@@ -110,11 +93,9 @@ export default function Breathe() {
       <section className={styles.applications} aria-label="Applications">
         <figure>
           <Film name="emotional" label="A woman breathing with the device alongside a live breathing trace" />
-          <figcaption>01 / Emotional</figcaption>
         </figure>
         <figure>
           <Film name="health" label="Wearing the pendant and monitoring respiratory health" />
-          <figcaption>02 / Health</figcaption>
         </figure>
       </section>
       <section className={styles.process}>
@@ -143,16 +124,7 @@ export default function Breathe() {
         <Image unoptimized src="/breathe/diagram.webp" width={2304} height={1488}
           alt="As the abdomen moves, the pendant’s magnetometer senses changes in the magnetic field of a magnet on the chest. The interface plots the signal and controls the pump and light." />
       </figure>
-      <div className={styles.parts}>
-        <figure>
-          <Image unoptimized src="/breathe/parts.webp" width={1680} height={2130} alt="Exploded view of the pendant housing, cord and sensor electronics" />
-          <figcaption>01 / Pendant</figcaption>
-        </figure>
-        <figure>
-          <Image unoptimized src="/breathe/assembly.webp" width={864} height={1117} alt="Exploded view of the expanding cylinder, enclosure, pump and base" />
-          <figcaption>02 / Embodiment device</figcaption>
-        </figure>
-      </div>
+      <ExplodedViews />
       <figure className={styles.demo}>
         <Film name="demo" label="A person wearing the pendant between two glowing breathing devices" />
       </figure>
