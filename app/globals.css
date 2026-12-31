@@ -101,7 +101,7 @@ body {
 }
 
 body { --edge: 2.2vw; letter-spacing: -.035em }
-.mast, .mast nav, .intro, .gallery-head, .caption, .clouds nav {
+.mast, .mast nav, .intro, .gallery-head, .caption {
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -148,17 +148,27 @@ dialog { margin:auto; padding:3rem; width:min(90%,560px) }
 dialog button { position:absolute; right:1rem; top:0; font-size:2rem }
 dialog h2 { font: 3.5rem/1 var(--editorial); margin:1rem 0 }
 dialog::backdrop { background:#0008 }
-.clouds { padding:8vw var(--edge) 2rem; position:relative; isolation:isolate; overflow:hidden; background:#101010; color:white; text-align:center }
-.clouds::before {
-  content:"";
-  position:absolute;
-  inset:-22%;
-  z-index:-1;
-  background:center / cover url(/clouds.png);
-  filter:grayscale(1) blur(clamp(36px, 5vw, 110px)) contrast(1.4) brightness(.78);
+.site-footer {
+  background:#151411 url(/footer-grain.png) center / cover no-repeat;
+  color:white;
+  padding:clamp(42px,5vw,110px) 5vw;
+  font-size:clamp(14px,1.42vw,30px);
+  font-weight:400;
+  letter-spacing:-.035em;
+  line-height:1.15;
+  text-transform:uppercase;
 }
-.clouds nav { margin:0 auto 7vw; max-width:1050px; font-size:clamp(14px,2vw,38px); text-transform:uppercase; letter-spacing:-.045em }
-.clouds > a { font-size:14px }
+.site-footer nav, .site-footer > div {
+  display:flex;
+  justify-content:space-between;
+  width:min(100%,max(38vw,380px));
+  margin-left:auto;
+}
+.site-footer > div { justify-content:flex-end; gap:5vw; margin-top:1vw }
+.site-footer a { display:inline-flex; align-items:center; gap:.4em; min-height:44px }
+.site-footer a:hover { text-decoration:underline; text-underline-offset:.2em }
+.site-footer svg { width:1em; height:1em; transition:transform .25s ease }
+.site-footer a:is(:hover,:focus-visible) svg { transform:translateY(-3px) }
 .point,.halo { display:none; position:fixed; pointer-events:none; z-index:10000; border-radius:50% }
 .point { inset:-7px auto auto -7px; width:14px; height:14px; background:#141414; box-shadow:0 0 0 1px #ffffff80 }
 .halo { inset:-95px auto auto -95px; width:190px; height:190px; background:radial-gradient(circle,#ff6200b0, #ff81293d 37%, transparent 71%) }
@@ -177,8 +187,7 @@ dialog::backdrop { background:#0008 }
   .rail > :is(a,button) { width:76vw }
   .rail .art { height:82vw }
   .rail .rewild .art { height:64vw }
-  .clouds { padding-block:5rem 2rem }
-  .clouds nav { margin-bottom:4rem }
+  .site-footer > div { justify-content:space-between; margin-top:1rem }
   .work-row { grid-template-columns:1fr auto }
   .work-row-meta { grid-area:2/1 }
   .work-row-icon { grid-area:1/2/3 }
