@@ -1,0 +1,30 @@
+.stone {
+  display:block;
+  position:relative;
+  aspect-ratio:1122/1321;
+  background:center/cover url(/rewild/stone.webp);
+  overflow:hidden;
+}
+/* Align the two screen axes with the handset in the stone photograph. */
+.screen {
+  position:absolute;
+  left:50.9%;
+  top:24.4%;
+  width:31.1%;
+  height:50.2%;
+  transform-origin:0 0;
+  transform:matrix(1,.362,-.48,1,0,0);
+  overflow:hidden;
+  background:white;
+  border-radius:15% / 7.5%;
+  box-shadow:0 0 0 .28vw #0b090a;
+}
+.screen video { width:100%; height:100%; object-fit:fill }
+.screen::after {
+  content:"";
+  position:absolute;
+  background:#080808;
+  inset:1.35% 36% auto;
+  height:3.9%;
+  border-radius:100px;
+}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export default function Film({ name, label }: { name: string; label?: string }) {
+export default function Film({ name, label, project = "breathe" }: { name: string; label?: string; project?: "breathe" | "rewild" }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const video = ref.current!;
@@ -24,5 +24,6 @@ export default function Film({ name, label }: { name: string; label?: string }) 
     };
   }, []);
   return <video ref={ref} aria-label={label} muted playsInline loop preload="metadata"
-    src={`/breathe/${name}.mp4`} />;
+    poster={project === "rewild" ? `/rewild/${name}.jpg` : undefined}
+    src={`/${project}/${name}.mp4`} />;
 }
